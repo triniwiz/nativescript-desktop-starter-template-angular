@@ -1,14 +1,13 @@
 import { defineConfig, mergeConfig } from 'vite';
-import { angularConfig } from '@nativescript/vite/angular';
+import { angularConfig } from '@nativescript/vite-angular';
 import { protect, restore } from './postcss-masonkit.mjs';
 
 export default defineConfig(({ mode }) =>
   mergeConfig(angularConfig({ mode }), {
     optimizeDeps: {
-      // MasonKit must load as a single instance over the HMR server. If Vite
-      // pre-bundles a subpath (e.g. `/angular`), that copy is routed to the
-      // vendor bundle, where MasonKit is deliberately absent, and its exports
-      // come back undefined ("installMasonKit is not a function").
+      // MasonKit must load as a single instance over the HMR server. Its root
+      // import is served unbundled, so a pre-bundled subpath (e.g. `/angular`)
+      // would carry a second copy.
       exclude: [
         '@triniwiz/nativescript-masonkit',
         '@triniwiz/nativescript-masonkit/angular',

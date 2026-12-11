@@ -56,6 +56,7 @@ declares support for Linux, so a plain `npm install` stops with `EBADPLATFORM`.
 | `src/app.css` | Tailwind, plus the `dark:`, `ios:`, `android:`, `windows:`, `linux:`, `phone:` and `tablet:` variants. |
 | `src/app/home.component.ts` | The home screen. |
 | `src/app/playground.component.ts` | Flexbox and Grid examples. |
+| `vite.config.mts` | Vite config. Uses `angularConfig` from `@nativescript/vite-angular` and adds the MasonKit settings. |
 | `postcss-masonkit.mjs` | Keeps the Tailwind layout utilities (`flex`, `grid`, `gap-*`, `max-w-*`, `absolute`, ...) that NativeScript's Tailwind plugin would otherwise remove. |
 
 ## Tips
@@ -99,9 +100,15 @@ declares support for Linux, so a plain `npm install` stops with `EBADPLATFORM`.
 These can be removed once the fixes are released:
 
 - `@nativescript/core` and `@nativescript/vite` are installed through pkg.pr.new from
-  [NativeScript/NativeScript#11620](https://github.com/NativeScript/NativeScript/pull/11620),
-  which is the `feat/linux` branch. It builds on `feat/windows`, which includes
-  percentage sizes inside MasonKit layouts.
+  [NativeScript/NativeScript#11730](https://github.com/NativeScript/NativeScript/pull/11730),
+  which is the `feat/xbox` branch. It builds on `feat/linux` and `feat/windows`;
+  `feat/windows` includes percentage sizes inside MasonKit layouts.
 - `@nativescript/windows` is pinned to an exact beta, because a caret range
   would pick up newer betas before they're tested with this template.
 - `@nativescript/linux` is pinned to an exact alpha.
+- `@nativescript/vite-angular` is pinned to an exact `next` release.
+- `@nativescript/angular` is pinned to a `next` release, because
+  `@nativescript/vite-angular` needs 22.0.3 or later, which isn't out as a
+  stable release yet. It's also listed in `overrides`:
+  MasonKit's `>=19.0.0` peer range doesn't match a prerelease, so npm would
+  otherwise stop with `ERESOLVE`.
